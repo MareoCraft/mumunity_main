@@ -1,0 +1,1121 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mumunity | Product Website</title>
+    <meta name="description" content="Mumunity is a campus app where students post anonymously and admins keep things safe.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Anta&display=swap');
+        :root {
+            --topbar-h: 72px;
+            --bg-deep: #081220;
+            --bg-mid: #11263f;
+            --bg-soft: #1a3658;
+            --panel: rgba(8, 18, 32, 0.78);
+            --panel-strong: rgba(9, 23, 40, 0.9);
+            --line: rgba(214, 232, 255, 0.18);
+            --text: #eff6ff;
+            --muted: #afc3dd;
+            --accent: #39b4ff;
+            --accent-2: #ffb86b;
+            --accent-3: #5ad3a7;
+            --shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+            --radius-xl: 28px;
+            --radius-lg: 20px;
+        }
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        html,
+        body {
+            margin: 0;
+            min-height: 100%;
+        }
+
+        body {
+            font-family: "Manrope", sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at 15% 8%, rgba(57, 180, 255, 0.16), transparent 34%),
+                radial-gradient(circle at 85% 12%, rgba(255, 184, 107, 0.15), transparent 38%),
+                radial-gradient(circle at 45% 78%, rgba(90, 211, 167, 0.12), transparent 40%),
+                linear-gradient(145deg, var(--bg-deep), var(--bg-mid) 48%, var(--bg-soft));
+            overflow-x: hidden;
+        }
+
+        .topbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 30;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.9rem clamp(0.9rem, 2.4vw, 2rem);
+            background: linear-gradient(180deg, rgba(3, 12, 22, 0.9), rgba(3, 12, 22, 0.45));
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            min-width: 0;
+        }
+
+        .brand-mark {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-family: "Sora", sans-serif;
+            font-weight: 800;
+            font-size: 1rem;
+            background: linear-gradient(140deg, var(--accent), #2588ce);
+            color: #001224;
+            box-shadow: 0 10px 20px rgba(5, 154, 255, 0.35);
+
+            i{                
+                font-size: 30px;
+            }
+        }
+
+        .brand-text h1 {
+            margin: 0;
+            font-family: "Sora", sans-serif;
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            letter-spacing: 0.01em;
+        }
+
+        .brand-text p {
+            margin: 0.1rem 0 0;
+            font-size: 0.78rem;
+            color: var(--muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 45vw;
+        }
+
+        .topbar-links {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .topbar-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 0.55rem 0.9rem;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.04);
+            transition: transform 0.22s ease, background 0.22s ease;
+        }
+
+        .topbar-links a:hover {
+            transform: translateY(-1px);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .topbar-links a.primary {
+            border-color: rgba(57, 180, 255, 0.6);
+            background: linear-gradient(130deg, rgba(57, 180, 255, 0.28), rgba(34, 129, 186, 0.22));
+        }
+
+        .page {
+            width: min(1180px, 100%);
+            margin: 0 auto;
+            padding: calc(var(--topbar-h) + 1.2rem) clamp(0.8rem, 2.6vw, 1.3rem) 2.2rem;
+        }
+
+        .hero-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .name {
+            font-family: "Anta", sans-serif;
+            font-size: 17px;
+            color: #ffffff52;
+            font-weight: bold;
+        }
+
+        .section {
+            position: relative;
+            margin-bottom: 1rem;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--line);
+            background: linear-gradient(165deg, var(--panel), var(--panel-strong));
+            box-shadow: var(--shadow);
+            padding: clamp(1.2rem, 3.2vw, 2.8rem);
+            overflow: hidden;
+            scroll-margin-top: calc(var(--topbar-h) + 14px);
+        }
+
+        .section::before,
+        .section::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .section::before {
+            width: 280px;
+            height: 280px;
+            right: -110px;
+            top: -90px;
+            background: radial-gradient(circle, rgba(57, 180, 255, 0.22), transparent 72%);
+        }
+
+        .section::after {
+            width: 220px;
+            height: 220px;
+            left: -90px;
+            bottom: -100px;
+            background: radial-gradient(circle, rgba(255, 184, 107, 0.2), transparent 72%);
+        }
+
+        .section-index {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #d8e9ff;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 999px;
+            padding: 0.36rem 0.78rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .eyebrow {
+            margin: 0.8rem 0 0;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--accent-2);
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+            position: relative;
+            z-index: 1;
+        }
+
+        h2 {
+            margin: 0.7rem 0 0;
+            font-family: "Sora", sans-serif;
+            font-size: clamp(1.5rem, 3.5vw, 1.5rem);
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            position: relative;
+            z-index: 1;
+        }
+
+        .lead {
+            margin: 0.9rem 0 0;
+            max-width: 66ch;
+            color: var(--muted);
+            font-size: clamp(0.94rem, 1.8vw, 1.08rem);
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-grid {
+            margin-top: 1.3rem;
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 1.1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-card,
+        .tile,
+        .tech-card,
+        .flow-step,
+        .metric,
+        .device-card,
+        .roadmap-item,
+        .security-item,
+        .cta-strip {
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .hero-card {
+            padding: 1rem;
+        }
+
+        .hero-card h3 {
+            margin: 0;
+            font-family: "Sora", sans-serif;
+            font-size: 1rem;
+        }
+
+        .hero-card p {
+            margin: 0.45rem 0 0;
+            color: var(--muted);
+            font-size: 0.92rem;
+            line-height: 1.55;
+        }
+
+        .stat-row {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.65rem;
+            margin-top: 1rem;
+        }
+
+        .metric {
+            padding: 0.8rem;
+            text-align: center;
+        }
+
+        .metric strong {
+            display: block;
+            font-family: "Sora", sans-serif;
+            font-size: 1.2rem;
+            color: #fff6e8;
+        }
+
+        .metric span {
+            font-size: 0.74rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .actions {
+            margin-top: 1.15rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+        }
+
+        .btn {
+            border: 0;
+            border-radius: 999px;
+            padding: 0.72rem 1.12rem;
+            font-family: "Manrope", sans-serif;
+            font-size: 0.9rem;
+            font-weight: 800;
+            letter-spacing: 0.01em;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn-primary {
+            width: 100%;
+            color: #07213a;
+            background: linear-gradient(140deg, var(--accent), #6fd2ff);
+            box-shadow: 0 14px 26px rgba(57, 180, 255, 0.35);
+        }
+
+        .btn-secondary {
+            color: var(--text);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .deck-grid {
+            margin-top: 1.15rem;
+            display: grid;
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+            gap: 0.8rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tile {
+            padding: 0.95rem;
+        }
+
+        .tile h3 {
+            margin: 0;
+            font-size: 1rem;
+            font-family: "Sora", sans-serif;
+        }
+
+        .tile p,
+        .tile li {
+            margin: 0.45rem 0 0;
+            color: var(--muted);
+            font-size: 0.92rem;
+            line-height: 1.55;
+        }
+
+        .tile ul {
+            margin: 0.55rem 0 0;
+            padding-left: 1rem;
+        }
+
+        .tile.full {
+            grid-column: span 12;
+        }
+
+        .tile.two-third {
+            grid-column: span 8;
+        }
+
+        .tile.one-third {
+            grid-column: span 4;
+        }
+
+        .tile.half {
+            grid-column: span 6;
+        }
+
+        .tile.quarter {
+            grid-column: span 3;
+        }
+
+        .tech-grid {
+            margin-top: 1.1rem;
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 0.75rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tech-card {
+            padding: 0.9rem;
+            display: grid;
+            gap: 0.68rem;
+            min-height: 160px;
+            align-content: start;
+        }
+
+        .tech-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .tech-logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            border: 1px solid;
+            font-size: 1.4rem;
+        }
+
+        .tech-tag {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            font-weight: 800;
+            border-radius: 999px;
+            padding: 0.2rem 0.55rem;
+            border: 1px solid;
+        }
+
+        .tech-card h3 {
+            margin: 0;
+            font-size: 1rem;
+            font-family: "Sora", sans-serif;
+        }
+
+        .tech-card p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.86rem;
+            line-height: 1.5;
+        }
+
+        .tech-html {
+            border-color: rgba(255, 116, 76, 0.48);
+            background: linear-gradient(165deg, rgba(255, 116, 76, 0.16), rgba(255, 116, 76, 0.08));
+        }
+
+        .tech-html .tech-logo,
+        .tech-html .tech-tag {
+            color: #ffc6b3;
+            border-color: rgba(255, 186, 165, 0.58);
+            background: rgba(255, 138, 104, 0.18);
+        }
+
+        .tech-css {
+            border-color: rgba(80, 174, 255, 0.52);
+            background: linear-gradient(165deg, rgba(80, 174, 255, 0.16), rgba(80, 174, 255, 0.08));
+        }
+
+        .tech-css .tech-logo,
+        .tech-css .tech-tag {
+            color: #cae8ff;
+            border-color: rgba(162, 214, 255, 0.55);
+            background: rgba(80, 174, 255, 0.2);
+        }
+
+        .tech-js {
+            border-color: rgba(255, 224, 92, 0.52);
+            background: linear-gradient(165deg, rgba(255, 224, 92, 0.18), rgba(255, 224, 92, 0.08));
+        }
+
+        .tech-js .tech-logo,
+        .tech-js .tech-tag {
+            color: #fff3c3;
+            border-color: rgba(255, 237, 156, 0.6);
+            background: rgba(255, 224, 92, 0.2);
+        }
+
+        .tech-firebase {
+            border-color: rgba(255, 173, 82, 0.52);
+            background: linear-gradient(165deg, rgba(255, 173, 82, 0.18), rgba(255, 173, 82, 0.08));
+        }
+
+        .tech-firebase .tech-logo,
+        .tech-firebase .tech-tag {
+            color: #ffe2bf;
+            border-color: rgba(255, 204, 151, 0.62);
+            background: rgba(255, 173, 82, 0.2);
+        }
+
+        .tech-msg91 {
+            border-color: rgba(90, 211, 167, 0.52);
+            background: linear-gradient(165deg, rgba(90, 211, 167, 0.17), rgba(90, 211, 167, 0.08));
+        }
+
+        .tech-msg91 .tech-logo,
+        .tech-msg91 .tech-tag {
+            color: #d4faec;
+            border-color: rgba(171, 242, 216, 0.58);
+            background: rgba(90, 211, 167, 0.2);
+        }
+
+        .flow {
+            margin-top: 1.1rem;
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 0.7rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .flow-step {
+            padding: 0.9rem 0.8rem;
+            min-height: 148px;
+        }
+
+        .flow-step strong {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            border-radius: 999px;
+            text-align: center;
+            line-height: 30px;
+            font-size: 0.78rem;
+            margin-bottom: 0.55rem;
+            background: rgba(57, 180, 255, 0.2);
+            border: 1px solid rgba(57, 180, 255, 0.45);
+            color: #dcf3ff;
+        }
+
+        .flow-step h3 {
+            margin: 0;
+            font-size: 0.96rem;
+            font-family: "Sora", sans-serif;
+        }
+
+        .flow-step p {
+            margin: 0.45rem 0 0;
+            color: var(--muted);
+            font-size: 0.84rem;
+            line-height: 1.55;
+        }
+
+        .security-grid,
+        .device-grid,
+        .roadmap {
+            margin-top: 1.1rem;
+            display: grid;
+            gap: 0.75rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .security-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .security-item,
+        .device-card,
+        .roadmap-item {
+            padding: 0.9rem;
+        }
+
+        .security-item h3,
+        .device-card h3,
+        .roadmap-item h3 {
+            margin: 0;
+            font-family: "Sora", sans-serif;
+            font-size: 0.97rem;
+        }
+
+        .security-item p,
+        .device-card p,
+        .roadmap-item p {
+            margin: 0.45rem 0 0;
+            color: var(--muted);
+            font-size: 0.87rem;
+            line-height: 1.55;
+        }
+
+        .device-grid {
+            grid-template-columns: 1.1fr 1.1fr;
+        }
+
+        .mock-shell {
+            margin-top: 0.75rem;
+            border-radius: 14px;
+            border: 1px dashed rgba(255, 255, 255, 0.24);
+            padding: 0.65rem;
+            display: grid;
+            gap: 0.45rem;
+            background: rgba(3, 13, 24, 0.34);
+        }
+
+        .mock-row {
+            border-radius: 10px;
+            height: 11px;
+            background: linear-gradient(90deg, rgba(57, 180, 255, 0.32), rgba(255, 184, 107, 0.35));
+        }
+
+        .mock-row.short {
+            width: 62%;
+        }
+
+        .roadmap {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .pill-row {
+            margin-top: 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .pill {
+            font-size: 0.76rem;
+            padding: 0.36rem 0.72rem;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(255, 255, 255, 0.08);
+            color: #deedff;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .cta-strip {
+            margin-top: 1rem;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.8rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-strip p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.55s ease, transform 0.55s ease;
+        }
+
+        .reveal.in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .site-footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.82rem;
+            padding: 1.2rem 0 0.4rem;
+        }
+
+        @media (max-width: 1080px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tile.two-third,
+            .tile.one-third,
+            .tile.half,
+            .tile.quarter {
+                grid-column: span 12;
+            }
+
+            .flow {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .security-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .roadmap {
+                grid-template-columns: 1fr;
+            }
+
+            .tech-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .cta-strip {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .topbar {
+                padding: 0.75rem 0.75rem;
+            }
+
+            .topbar-links {
+                display: none;
+            }
+
+            .page {
+                padding: calc(var(--topbar-h) + 0.9rem) 0.75rem 1.3rem;
+            }
+
+            h2{
+                font-size: 20px;
+            }
+
+            .name{
+                font-size: 12px;
+            }
+
+            .section {
+                border-radius: 20px;
+            }
+
+            .stat-row {
+                grid-template-columns: repeat(1, minmax(0, 1fr));
+            }
+
+            .btn-primary {
+                width: 100%;
+            }
+
+            .flow,
+            .security-grid,
+            .device-grid,
+            .tech-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-mark"><i class="fa-brands fa-meetup"></i></div>
+            <div class="brand-text">
+                <h1>Mumunity</h1>
+                <p>Anonymous campus app</p>
+            </div>
+        </div>
+        <nav class="topbar-links" aria-label="Primary links">
+            <a href="#overview">About</a>
+            <a href="#features">Main Features</a>
+            <a href="#security">Safety</a>
+            <a href="mumunity.netlify.app" class="primary">Open App</a>
+        </nav>
+    </header>
+
+    <main class="page" id="overview">
+        <section class="section reveal">
+            <div class="hero-heading">
+                <p class="section-index">01 / 09</p>
+                <p class="name"><i class="fa-solid fa-code"></i> Prathamesh G. Bendarge</p>
+            </div>
+            <p class="eyebrow">Quick Intro</p>
+            <h2>A simple anonymous app for college students.</h2>
+            <p class="lead">
+                Mumunity lets students share thoughts without showing their names, talk in real time, and get updates from
+                campus admins. It includes a live feed, safer sign-up checks, and an easy
+                dashboard.
+            </p>
+
+            <div class="hero-grid">
+                <article class="hero-card">
+                    <h3>What it is</h3>
+                    <p>A campus space for confessions, questions, shout-outs, and alerts, built with
+                        privacy in mind and easy admin controls.</p>
+                    <div class="stat-row">
+                        <div class="metric">
+                            <strong>Live</strong>
+                            <span>Fast updates</span>
+                        </div>
+                        <div class="metric">
+                            <strong>Secure Login</strong>
+                            <span>Extra checks</span>
+                        </div>
+                        <div class="metric">
+                            <strong>Daily Cap</strong>
+                            <span>Spam control</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="hero-card">
+                    <h3>Open the app</h3>
+                    <p>Open the student app directly from this page.</p>
+                    <div class="actions">
+                        <a class="btn btn-primary" href="https://mumunity.netlify.app">Open Student App</a>
+                    </div>
+                    <p style="margin-top:0.9rem;color:var(--muted);font-size:0.85rem;">Made as a simple, responsive
+                        website.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section reveal" id="problem">
+            <span class="section-index">02 / 09</span>
+            <p class="eyebrow">The Problem</p>
+            <h2>What students face, and how this project solves it.</h2>
+            <div class="deck-grid">
+                <article class="tile half">
+                    <h3>Problems students face</h3>
+                    <ul>
+                        <li>Many students are scared to ask questions in public groups.</li>
+                        <li>Important issues stay hidden because people fear judgment.</li>
+                        <li>Campus updates are spread across many apps and chats.</li>
+                    </ul>
+                </article>
+                <article class="tile half">
+                    <h3>Why old options fail</h3>
+                    <ul>
+                        <li>Public social media is not safe for honest campus talk.</li>
+                        <li>Small groups are private, but they miss the bigger student voice.</li>
+                        <li>Support and action often come too late.</li>
+                    </ul>
+                </article>
+                <article class="tile full">
+                    <h3>Project advantages (PPT points)</h3>
+                    <ul>
+                        <li>Anonymous posting helps students speak freely and honestly.</li>
+                        <li>Real-time feed gives faster updates to everyone.</li>
+                        <li>Admin panel keeps the platform safe and clean.</li>
+                        <li>Daily post limit reduces spam and misuse.</li>
+                        <li>OTP login and admin checks add trust and security.</li>
+                    </ul>
+                </article>
+                <article class="tile full">
+                    <h3>Why this project is the solution</h3>
+                    <p>Mumunity gives one trusted space where students can share, ask, and report issues without fear.
+                        At the same time, admins can monitor content and take quick action. This balance of freedom and
+                        control is what makes the project useful for real campus life.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section reveal" id="architecture">
+            <span class="section-index">03 / 09</span>
+            <p class="eyebrow">How It Works</p>
+            <h2>Two apps working together as one system.</h2>
+            <div class="deck-grid">
+                <article class="tile one-third">
+                    <h3>Student side</h3>
+                    <p>Students get an anonymous feed, account page, OTP sign-up, likes, and admin updates.</p>
+                </article>
+                <article class="tile one-third">
+                    <h3>Admin side</h3>
+                    <p>Admins can manage users, remove posts, send notices, view charts, and set post
+                        limits.</p>
+                </article>
+                <article class="tile one-third">
+                    <h3>Backend</h3>
+                    <p>Firebase Realtime Database and Firestore store data and sync updates quickly.
+                    </p>
+                </article>
+                <article class="tile full">
+                    <h3>Core idea</h3>
+                    <p>Quick updates, daily post limits, and safety checks for every important admin
+                        action.</p>
+                </article>
+            </div>
+            <div class="pill-row">
+                <span class="pill">Live feed</span>
+                <span class="pill">Profile sync</span>
+                <span class="pill">Admin controls</span>
+                <span class="pill">OTP and 2FA</span>
+                <span class="pill">Daily post limit</span>
+            </div>
+        </section>
+
+        <section class="section reveal" id="features">
+            <span class="section-index">04 / 09</span>
+            <p class="eyebrow">Main Features</p>
+            <h2>Main tools available in this version.</h2>
+            <div class="deck-grid">
+                <article class="tile quarter">
+                    <h3>Login</h3>
+                    <p>Phone login, OTP sign-up help, and secure password storage.</p>
+                </article>
+                <article class="tile quarter">
+                    <h3>Posting</h3>
+                    <p>Post by category, stay anonymous, get likes, and follow daily post limits.</p>
+                </article>
+                <article class="tile quarter">
+                    <h3>Alerts</h3>
+                    <p>Admins can send dated alerts that reach students in real time.</p>
+                </article>
+                <article class="tile quarter">
+                    <h3>Content Control</h3>
+                    <p>Block or unblock users, delete posts, and run midnight cleanup.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section reveal" id="flow">
+            <span class="section-index">05 / 09</span>
+            <p class="eyebrow">User Flow</p>
+            <h2>Simple path from posting to admin review.</h2>
+            <div class="flow">
+                <article class="flow-step">
+                    <strong>1</strong>
+                    <h3>Sign in</h3>
+                    <p>The user signs in or completes OTP sign-up before posting.</p>
+                </article>
+                <article class="flow-step">
+                    <strong>2</strong>
+                    <h3>Create post</h3>
+                    <p>Category, target, and message are checked before submit.</p>
+                </article>
+                <article class="flow-step">
+                    <strong>3</strong>
+                    <h3>Daily limit check</h3>
+                    <p>The app checks the daily post count to reduce spam.</p>
+                </article>
+                <article class="flow-step">
+                    <strong>4</strong>
+                    <h3>Show in live feed</h3>
+                    <p>The post is sent to Firebase and appears right away in the feed.</p>
+                </article>
+                <article class="flow-step">
+                    <strong>5</strong>
+                    <h3>Admin review</h3>
+                    <p>Admins can watch posts, remove content, block users, and send guidance.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section reveal" id="security">
+            <span class="section-index">06 / 09</span>
+            <p class="eyebrow">Safety</p>
+            <h2>Safety checks for students and admins.</h2>
+            <div class="security-grid">
+                <article class="security-item">
+                    <h3>Admin login safety</h3>
+                    <p>Admins use password checks and Google Authenticator OTP to open the dashboard.</p>
+                </article>
+                <article class="security-item">
+                    <h3>User safety tools</h3>
+                    <p>Block status sync, custom block messages, and instant UI updates.</p>
+                </article>
+                <article class="security-item">
+                    <h3>System safeguards</h3>
+                    <p>Scheduled midnight cleanup and editable post-limit rules.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section reveal" id="responsive">
+            <span class="section-index">07 / 09</span>
+            <p class="eyebrow">Works on All Screens</p>
+            <h2>Built for mobile first and still strong on desktop.</h2>
+            <div class="device-grid">
+                <article class="device-card">
+                    <h3>On mobile</h3>
+                    <p>Touch-friendly controls, simple popups, and a clear feed for fast campus
+                        use.</p>
+                    <div class="mock-shell">
+                        <div class="mock-row"></div>
+                        <div class="mock-row short"></div>
+                        <div class="mock-row"></div>
+                        <div class="mock-row short"></div>
+                    </div>
+                </article>
+                <article class="device-card">
+                    <h3>On desktop</h3>
+                    <p>Wider admin views, clear charts, and faster moderation work.</p>
+                    <div class="mock-shell">
+                        <div class="mock-row"></div>
+                        <div class="mock-row"></div>
+                        <div class="mock-row short"></div>
+                        <div class="mock-row"></div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section reveal" id="technology">
+            <span class="section-index">08 / 09</span>
+            <p class="eyebrow">Technology Used</p>
+            <h2>Simple tech stack used to build this solution.</h2>
+            <div class="tech-grid">
+                <article class="tech-card tech-html">
+                    <div class="tech-head">
+                        <div class="tech-logo"><i class="fa-brands fa-react" aria-hidden="true"></i></div>
+                        <span class="tech-tag">Frontend</span>
+                    </div>
+                    <h3>React.js</h3>
+                    <p>Builds reusable UI components and helps manage the app screens smoothly.</p>
+                </article>
+
+                <article class="tech-card tech-js">
+                    <div class="tech-head">
+                        <div class="tech-logo"><i class="fa-brands fa-js" aria-hidden="true"></i></div>
+                        <span class="tech-tag">Logic</span>
+                    </div>
+                    <h3>JavaScript</h3>
+                    <p>Handles post actions, checks user input, and updates the feed in real time.</p>
+                </article>
+
+                <article class="tech-card tech-firebase">
+                    <div class="tech-head">
+                        <div class="tech-logo"><i class="fa-solid fa-fire" aria-hidden="true"></i></div>
+                        <span class="tech-tag">Backend</span>
+                    </div>
+                    <h3>Firebase Console</h3>
+                    <p>Stores posts and user data, manages login, and keeps all data synced quickly.</p>
+                </article>
+
+                <article class="tech-card tech-msg91">
+                    <div class="tech-head">
+                        <div class="tech-logo"><i class="fa-solid fa-message" aria-hidden="true"></i></div>
+                        <span class="tech-tag">OTP</span>
+                    </div>
+                    <h3>MSG91</h3>
+                    <p>Sends OTP on SMS so new student signup is simple and verified.</p>
+                </article>
+
+                <article class="tech-card tech-css">
+                    <div class="tech-head">
+                        <div class="tech-logo"><i class="fa-brands fa-css3-alt" aria-hidden="true"></i></div>
+                        <span class="tech-tag">Styling</span>
+                    </div>
+                    <h3>CSS</h3>
+                    <p>Makes the project look clean, readable, and responsive on mobile and desktop.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section reveal" id="roadmap">
+            <span class="section-index">09 / 09</span>
+            <p class="eyebrow">Next Steps</p>
+            <h2>Ready now, with clear updates planned next.</h2>
+            <div class="roadmap">
+                <article class="roadmap-item">
+                    <h3>Next</h3>
+                    <p>Thread replies, better filters, and clearer moderation logs.</p>
+                </article>
+                <article class="roadmap-item">
+                    <h3>Later</h3>
+                    <p>AI help for abuse detection, college-based feeds, and targeted alerts.</p>
+                </article>
+                <article class="roadmap-item">
+                    <h3>Future</h3>
+                    <p>Native apps, deeper analytics, and support for many campuses.</p>
+                </article>
+            </div>
+        </section>
+
+        <footer class="site-footer">
+            Mumunity website designed and developed by Prathamesh G. Bendarge
+        </footer>
+    </main>
+
+    <script>
+        (function () {
+            const root = document.documentElement;
+            const topbar = document.querySelector(".topbar");
+            const revealItems = Array.from(document.querySelectorAll(".reveal"));
+
+            function syncTopbarHeight() {
+                if (!topbar) return;
+                const topbarHeight = Math.max(0, Math.ceil(topbar.getBoundingClientRect().height));
+                root.style.setProperty("--topbar-h", topbarHeight + "px");
+            }
+
+            syncTopbarHeight();
+            window.addEventListener("resize", syncTopbarHeight);
+            if (window.ResizeObserver && topbar) {
+                new ResizeObserver(syncTopbarHeight).observe(topbar);
+            }
+
+            if (!revealItems.length) return;
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("in");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                root: null,
+                threshold: 0.2
+            });
+
+            revealItems.forEach((item) => observer.observe(item));
+        })();
+    </script>
+</body>
+
+</html>
